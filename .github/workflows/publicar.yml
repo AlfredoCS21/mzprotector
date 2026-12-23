@@ -1,0 +1,22 @@
+name: Publicar en PyPI
+# Se ejecuta al subir una etiqueta de versión (por ejemplo v1.4.0). Sin contraseñas: PyPI confía en este
+# repositorio mediante "Trusted Publishing".
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fabricar el paquete
+        run: python -m pip install build && python -m build
+      - name: Publicar
+        uses: pypa/gh-action-pypi-publish@release/v1

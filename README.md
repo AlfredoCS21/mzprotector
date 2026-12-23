@@ -5,7 +5,7 @@ resistente a picos de gradiente y valores NaN, sin umbral que ajustar. No sustit
 Ideas: Alfredo Casanova Sancho (amortiguador ultravioleta Π_UV, admisión Θ = 1 − ρ/ρ_max). Desarrollo asistido por IA (Claude, de Anthropic).
 
 ```bash
-pip install git+https://github.com/AlfredoCS21/mzprotector.git
+pip install mzprotector
 ```
 (o el paquete directo: `pip install https://matrizcero.com/descargas/mzprotector-1.4.0-py3-none-any.whl`)
 

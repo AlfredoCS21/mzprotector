@@ -40,7 +40,27 @@ medir la carga (ρ) frente a su límite (ρ_max), aquí el gradiente frente a su
 
 Parámetros: `kappa` (4,0) y `beta_n` (0,98). Funciona con schedulers y grupos de parámetros.
 
-## Resultados en GPU (NVIDIA T4, 23 de diciembre de 2026)
+## Resultados en un GPT-2 de 124 M parámetros (Kaggle, 2 × T4, 23 de diciembre de 2026)
+
+GPT-2 pequeño (12 capas, d = 768) entrenado desde cero sobre texto real (FineWeb-Edu), 2000 pasos, AdamW, precisión
+mixta fp16, 2 semillas, 12 entrenamientos. Pérdida de validación (menos es mejor).
+
+| Optimizador | Picos de gradiente ×1000 | Tasa de aprendizaje alta (2e-3) |
+| --- | --- | --- |
+| AdamW sin protección | 6,574 | 6,457 |
+| AdamW + `clip_grad_norm_` = 1,0 (el valor conocido para GPT-2) | **5,884** | 6,439 |
+| **AdamW + Protector (kappa = 4, sin ajustar)** | 5,908 | 6,452 |
+
+- Con picos, el Protector evita el 96 % del daño sin elegir umbral. El recorte con el umbral ya conocido queda
+  0,024 mejor, de forma constante en las dos semillas.
+- Con tasa alta ninguno diverge y los tres empatan: esa prueba no los distingue.
+- Coste de tiempo: 0–5 %, dentro del ruido de la medida.
+
+Conclusión: en un modelo 20 veces mayor se confirma lo del modelo pequeño. El Protector protege casi tanto como el
+mejor recorte ajustado a mano, sin necesitar el umbral. Si ya conoces el umbral correcto, el recorte es un poco mejor.
+Faltan entrenamientos largos y modelos de miles de millones de parámetros. Detalles en `benchmarks/gpu_grande/`.
+
+## Resultados en GPU, modelo pequeño (NVIDIA T4, 23 de diciembre de 2026)
 
 Modelo tipo GPT-2 de caracteres (6 capas, d = 256, contexto 256) sobre Tiny Shakespeare, 1200 pasos, AdamW, 2 semillas,
 36 entrenamientos en total. Pérdida de validación (menos es mejor); tiempo por paso en el escenario normal.
@@ -103,6 +123,6 @@ g ← g / √(1 + |g|² / (κ·n²)), where n² is a running average of the damp
 with zeros without stopping training. On an NVIDIA T4 (character-level GPT-2-style model, 36 runs) it matched
 well-tuned `clip_grad_norm_` under spikes and NaN (validation loss 1.706 vs 1.706; unprotected Adam 2.241) at about
 1% extra time per step. With an already well-tuned clipping threshold it does not improve the loss; its value is that
-it needs no tuning and does not break on NaN. Large models are still to be tested. FSDP/ZeRO are not supported yet.
+it needs no tuning and does not break on NaN. On a 124M-parameter GPT-2 trained from scratch on FineWeb-Edu (Kaggle, 2× T4, 2000 steps, 2 seeds), with ×1000 gradient spikes Protector reached validation loss 5.908 vs 5.884 for clip_grad_norm_=1.0 (the known value for GPT-2) and 6.574 unprotected: it removes 96% of the damage without a threshold; the tuned clip stays slightly better. Long runs and billion-parameter models are still to be tested. FSDP/ZeRO are not supported yet.
 
 Ideas: Alfredo Casanova Sancho. AI-assisted development (Claude, by Anthropic). Licence: MIT. More: https://matrizcero.com/en/protector

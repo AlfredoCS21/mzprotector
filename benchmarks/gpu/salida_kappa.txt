@@ -1,0 +1,31 @@
+Dispositivo: cuda Tesla T4
+Texto: 1,115,394 caracteres, vocabulario 65
+Resultados ya guardados: 2 (en /content/resultados_kappa.jsonl)
+[ 1/12] lr alta  Recorte 1       semilla 0: ya hecho
+[ 2/12] lr alta  Recorte 1       semilla 1: ya hecho
+[ 3/12] lr alta  Protector k=4   semilla 0: pérdida 1.501  (105.1 ms/paso)  · 2.3 min
+[ 4/12] lr alta  Protector k=4   semilla 1: pérdida 1.515  (113.3 ms/paso)  · 4.7 min
+[ 5/12] lr alta  Protector k=8   semilla 0: pérdida 1.504  (112.4 ms/paso)  · 7.0 min
+[ 6/12] lr alta  Protector k=8   semilla 1: pérdida 1.520  (112.8 ms/paso)  · 9.3 min
+[ 7/12] lr alta  Protector k=16  semilla 0: pérdida 1.504  (112.7 ms/paso)  · 11.6 min
+[ 8/12] lr alta  Protector k=16  semilla 1: pérdida 1.509  (112.7 ms/paso)  · 14.0 min
+[ 9/12] picos    Protector k=8   semilla 0: pérdida 1.706  (112.4 ms/paso)  · 16.3 min
+[10/12] picos    Protector k=8   semilla 1: pérdida 1.715  (112.4 ms/paso)  · 18.6 min
+[11/12] picos    Protector k=16  semilla 0: pérdida 1.714  (112.4 ms/paso)  · 20.9 min
+[12/12] picos    Protector k=16  semilla 1: pérdida 1.719  (112.5 ms/paso)  · 23.2 min
+
+========= RESULTADO (pérdida de validación, media de semillas; menos es mejor) =========
+Referencia de la primera pasada: picos -> Recorte 1 = 1,706 · Protector k=4 = 1,706 · Adam solo = 2,241
+
+lr alta:
+   Recorte 1       1.504   (1.498, 1.510)
+   Protector k=4   1.508   (1.501, 1.515)
+   Protector k=8   1.512   (1.504, 1.520)
+   Protector k=16  1.507   (1.504, 1.509)
+
+picos:
+   Protector k=8   1.710   (1.706, 1.715)
+   Protector k=16  1.717   (1.714, 1.719)
+
+Para Claude (copia esta línea entera):
+[{"escenario": "lr alta", "metodo": "Recorte 1", "semilla": 0, "final": 1.4983, "ms_paso": 112.13, "saltados": 0}, {"escenario": "lr alta", "metodo": "Recorte 1", "semilla": 1, "final": 1.5096, "ms_paso": 111.49, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector k=4", "semilla": 0, "final": 1.501, "ms_paso": 105.1033, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector k=4", "semilla": 1, "final": 1.5149, "ms_paso": 113.2875, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector k=8", "semilla": 0, "final": 1.504, "ms_paso": 112.3575, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector k=8", "semilla": 1, "final": 1.5201, "ms_paso": 112.779, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector k=16", "semilla": 0, "final": 1.5038, "ms_paso": 112.7243, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector k=16", "semilla": 1, "final": 1.5095, "ms_paso": 112.7336, "saltados": 0}, {"escenario": "picos", "metodo": "Protector k=8", "semilla": 0, "final": 1.7058, "ms_paso": 112.3598, "saltados": 0}, {"escenario": "picos", "metodo": "Protector k=8", "semilla": 1, "final": 1.7146, "ms_paso": 112.4149, "saltados": 0}, {"escenario": "picos", "metodo": "Protector k=16", "semilla": 0, "final": 1.7143, "ms_paso": 112.4073, "saltados": 0}, {"escenario": "picos", "metodo": "Protector k=16", "semilla": 1, "final": 1.7188, "ms_paso": 112.4869, "saltados": 0}]

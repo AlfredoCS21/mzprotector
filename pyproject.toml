@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mzprotector"
+version = "1.4.0"
+description = "Protector Matriz Cero: complemento para cualquier optimizador de PyTorch (Adam, SGD...) que lo hace resistente a picos de gradiente y NaN, sin umbral que ajustar"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Alfredo Casanova Sancho"}]
+dependencies = ["torch>=2.0"]
+keywords = ["pytorch", "optimizer", "adam", "gradient clipping", "training stability"]
+
+[project.urls]
+Homepage = "https://matrizcero.com/protector"
+Repository = "https://github.com/AlfredoCS21/mzprotector"
+Issues = "https://github.com/AlfredoCS21/mzprotector/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

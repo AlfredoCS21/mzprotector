@@ -1,0 +1,37 @@
+Calentamiento hecho; empieza la prueba.
+[ 1/24] limpio   Adam solo  semilla 0: pérdida 1.701  (114.1 ms/paso)  · 2.4 min
+[ 2/24] limpio   Recorte 1  semilla 0: pérdida 1.701  (116.1 ms/paso)  · 4.8 min
+[ 3/24] limpio   Recorte 10 semilla 0: pérdida 1.701  (115.7 ms/paso)  · 7.1 min
+[ 4/24] limpio   Protector  semilla 0: pérdida 1.702  (116.0 ms/paso)  · 9.5 min
+[ 5/24] limpio   Adam solo  semilla 1: pérdida 1.709  (116.3 ms/paso)  · 11.9 min
+[ 6/24] limpio   Recorte 1  semilla 1: pérdida 1.707  (116.6 ms/paso)  · 14.3 min
+[ 7/24] limpio   Recorte 10 semilla 1: pérdida 1.709  (116.2 ms/paso)  · 16.7 min
+[ 8/24] limpio   Protector  semilla 1: pérdida 1.705  (116.9 ms/paso)  · 19.2 min
+[ 9/24] picos    Adam solo  semilla 0: pérdida 2.186  (115.5 ms/paso)  · 21.5 min
+[10/24] picos    Recorte 1  semilla 0: pérdida 1.703  (115.4 ms/paso)  · 23.9 min
+[11/24] picos    Recorte 10 semilla 0: pérdida 1.813  (115.5 ms/paso)  · 26.3 min
+[12/24] picos    Protector  semilla 0: pérdida 1.705  (116.2 ms/paso)  · 28.7 min
+[13/24] picos    Adam solo  semilla 1: pérdida 2.295  (115.3 ms/paso)  · 31.1 min
+[14/24] picos    Recorte 1  semilla 1: pérdida 1.710  (115.6 ms/paso)  · 33.5 min
+[15/24] picos    Recorte 10 semilla 1: pérdida 1.818  (116.3 ms/paso)  · 35.9 min
+[16/24] picos    Protector  semilla 1: pérdida 1.707  (117.2 ms/paso)  · 38.3 min
+[17/24] lr alta  Adam solo  semilla 0: pérdida 1.507  (116.3 ms/paso)  · 40.7 min
+[18/24] lr alta  Recorte 1  semilla 0: pérdida 1.497  (115.7 ms/paso)  · 43.1 min
+[19/24] lr alta  Recorte 10 semilla 0: pérdida 1.501  (115.4 ms/paso)  · 45.5 min
+[20/24] lr alta  Protector  semilla 0: pérdida 1.514  (116.8 ms/paso)  · 47.9 min
+[21/24] lr alta  Adam solo  semilla 1: pérdida 1.513  (116.2 ms/paso)  · 50.3 min
+[22/24] lr alta  Recorte 1  semilla 1: pérdida 1.505  (116.5 ms/paso)  · 52.7 min
+[23/24] lr alta  Recorte 10 semilla 1: pérdida 1.512  (116.6 ms/paso)  · 55.1 min
+[24/24] lr alta  Protector  semilla 1: pérdida 1.517  (117.1 ms/paso)  · 57.5 min
+
+================ RESULTADO (pérdida de validación, menos es mejor) ================
+Método              limpio         picos       lr alta   ms/paso
+Adam solo            1.705         2.241         1.510     115.2
+Recorte 1            1.704         1.706         1.501     116.4
+Recorte 10           1.705         1.815         1.507     116.0
+Protector            1.704         1.706         1.515     116.5
+
+Coste de tiempo del Protector frente a Adam solo: +1.1 %
+
+Para Claude (copia esta línea entera):
+[{"escenario": "limpio", "metodo": "Adam solo", "semilla": 0, "final": 1.7015, "ms_paso": 114.0979, "saltados": 0}, {"escenario": "limpio", "metodo": "Recorte 1", "semilla": 0, "final": 1.7009, "ms_paso": 116.1293, "saltados": 0}, {"escenario": "limpio", "metodo": "Recorte 10", "semilla": 0, "final": 1.7015, "ms_paso": 115.7384, "saltados": 0}, {"escenario": "limpio", "metodo": "Protector", "semilla": 0, "final": 1.7022, "ms_paso": 116.034, "saltados": 0}, {"escenario": "limpio", "metodo": "Adam solo", "semilla": 1, "final": 1.7085, "ms_paso": 116.2555, "saltados": 0}, {"escenario": "limpio", "metodo": "Recorte 1", "semilla": 1, "final": 1.7071, "ms_paso": 116.5856, "saltados": 0}, {"escenario": "limpio", "metodo": "Recorte 10", "semilla": 1, "final": 1.7085, "ms_paso": 116.2122, "saltados": 0}, {"escenario": "limpio", "metodo": "Protector", "semilla": 1, "final": 1.7054, "ms_paso": 116.9289, "saltados": 0}, {"escenario": "picos", "metodo": "Adam solo", "semilla": 0, "final": 2.1864, "ms_paso": 115.483, "saltados": 5}, {"escenario": "picos", "metodo": "Recorte 1", "semilla": 0, "final": 1.7026, "ms_paso": 115.3855, "saltados": 5}, {"escenario": "picos", "metodo": "Recorte 10", "semilla": 0, "final": 1.8125, "ms_paso": 115.5319, "saltados": 5}, {"escenario": "picos", "metodo": "Protector", "semilla": 0, "final": 1.7045, "ms_paso": 116.1793, "saltados": 0}, {"escenario": "picos", "metodo": "Adam solo", "semilla": 1, "final": 2.2948, "ms_paso": 115.2889, "saltados": 4}, {"escenario": "picos", "metodo": "Recorte 1", "semilla": 1, "final": 1.7102, "ms_paso": 115.5603, "saltados": 4}, {"escenario": "picos", "metodo": "Recorte 10", "semilla": 1, "final": 1.8184, "ms_paso": 116.271, "saltados": 4}, {"escenario": "picos", "metodo": "Protector", "semilla": 1, "final": 1.7071, "ms_paso": 117.2027, "saltados": 0}, {"escenario": "lr alta", "metodo": "Adam solo", "semilla": 0, "final": 1.5067, "ms_paso": 116.3213, "saltados": 0}, {"escenario": "lr alta", "metodo": "Recorte 1", "semilla": 0, "final": 1.4966, "ms_paso": 115.7296, "saltados": 0}, {"escenario": "lr alta", "metodo": "Recorte 10", "semilla": 0, "final": 1.5012, "ms_paso": 115.3566, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector", "semilla": 0, "final": 1.5138, "ms_paso": 116.8395, "saltados": 0}, {"escenario": "lr alta", "metodo": "Adam solo", "semilla": 1, "final": 1.5127, "ms_paso": 116.2371, "saltados": 0}, {"escenario": "lr alta", "metodo": "Recorte 1", "semilla": 1, "final": 1.5054, "ms_paso": 116.5126, "saltados": 0}, {"escenario": "lr alta", "metodo": "Recorte 10", "semilla": 1, "final": 1.5122, "ms_paso": 116.6006, "saltados": 0}, {"escenario": "lr alta", "metodo": "Protector", "semilla": 1, "final": 1.5165, "ms_paso": 117.0999, "saltados": 0}]
